@@ -1,0 +1,16 @@
+#Importing Libraries
+import os
+import seaborn as sns
+import pandas as pd
+#Function to Extract and Save Data
+def extract_data():
+    base_dir=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    data_dir=os.path.join(base_dir,"Data","Raw")
+    os.makedirs(data_dir,exist_ok=True)
+    df=sns.load_dataset("iris")
+    raw_path=os.path.join(data_dir,"iris_raw.csv")
+    df.to_csv(raw_path,index=False)
+    print(f"Data Extracted and Saved at:{raw_path}")
+    return raw_path
+if __name__=="__main__":
+    extract_data()
